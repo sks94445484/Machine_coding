@@ -1,3 +1,8 @@
+// Make a fetch request to https://okrcentral.github.io/sample-okrs/db.json
+// Any object without parent_object_id is an parent objective
+// Any object with parent_objective_id is a Key Result (child_objective). So this has to be rendered below its parent objective in the hierarchy . 
+// Parent_objective_id is the ID of the parent objective of a child objective
+
 import React, { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
