@@ -1,0 +1,1 @@
+![alt text](/25_json_accordionWithFilters/imagesUsed/accordionWithFilters.png)
