@@ -1,4 +1,4 @@
-import CShapeBox from '../src/components/CShapeBox';
+import CShapeBox from './components/CShapeBox';
 
 const App = () => {
   return (
