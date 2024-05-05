@@ -1,3 +1,3 @@
-## UI of PhoneBook application
+# <ins>UI of PhoneBook application</ins>
 
 ![alt text](/48_phoneBook/imagesUsed/phoneBook.png)
