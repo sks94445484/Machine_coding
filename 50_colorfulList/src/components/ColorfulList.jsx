@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 
+let itemId = 0; // Counter for item ID
+
 const ColorfulList = () => {
   const [text, setText] = useState('');
-  const [color, setColor] = useState('#FF0000'); // Set default color to red
+  const [color, setColor] = useState('#FF0000');
   const [items, setItems] = useState([]);
 
   const handleAddItem = () => {
@@ -10,8 +12,13 @@ const ColorfulList = () => {
       alert('Please enter some text');
       return;
     }
-    setItems([...items, { text, color }]);
-    setText(''); // Clear input field after adding
+    const newItem = {
+      id: new Date().getTime(),
+      text,
+      color,
+    };
+    setItems([...items, newItem]);
+    setText('');
   };
 
   return (
@@ -26,13 +33,11 @@ const ColorfulList = () => {
         <option value='#FF0000'>Red</option>
         <option value='#00FF00'>Green</option>
         <option value='#0000FF'>Blue</option>
-        {/* Add more color options as needed */}
       </select>
       <button onClick={handleAddItem}>Add</button>
-
       <ul>
-        {items.map((item, index) => (
-          <li key={index} style={{ color: item.color }}>
+        {items.map((item) => (
+          <li key={item.id} style={{ color: item.color }}>
             {item.text}
           </li>
         ))}
