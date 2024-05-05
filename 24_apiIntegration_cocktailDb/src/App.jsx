@@ -6,14 +6,14 @@ import {
   HomeLayout,
   Landing,
   Error,
-  Newsletter,
+  // Newsletter,
   Cocktail,
   SinglePageError,
 } from './pages';
 
 import { loader as landingLoader } from './pages/Landing';
 import { loader as singleCocktailLoader } from './pages/Cocktail';
-import { action as newsletterAction } from './pages/Newsletter';
+// import { action as newsletterAction } from './pages/Newsletter';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -41,12 +41,12 @@ const router = createBrowserRouter([
         loader: singleCocktailLoader(queryClient),
         element: <Cocktail />,
       },
-      {
-        path: 'newsletter',
-        element: <Newsletter />,
-        action: newsletterAction,
-        errorElement: <SinglePageError />,
-      },
+      // {
+      //   path: 'newsletter',
+      //   element: <Newsletter />,
+      //   action: newsletterAction,
+      //   errorElement: <SinglePageError />,
+      // },
       {
         path: 'about',
         element: <About />,
