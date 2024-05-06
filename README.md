@@ -6,5 +6,4 @@ The code was written in an almost simple way to make sense and to ensure you don
 
 Stay tuned! You'll be seeing unlimited updates going forward. We will be adding tons of new challenges here!
 
-Please don't forget to add a testimonial in topmate. 
-https://topmate.io/saiteja_gatadi
+Please don't forget to add a testimonial, To add the testimonial, you have to check your topmate purchase email and click on the link provided over there.
