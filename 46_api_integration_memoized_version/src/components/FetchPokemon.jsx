@@ -46,6 +46,7 @@ const FetchPokemon = () => {
         setNextUrl(result.next);
 
         // Caching the current fetch results to optimize future requests.
+        // cache: {'https://pokeapi.co/api/v2/pokemon?limit=5&offset=0': [{name:'', url:''},{name:'', url:''},{name:'', url:''}]}
         setCache((prevCache) => ({ ...prevCache, [url]: result.results }));
       } catch (error) {
         console.error('Error fetching initial data:', error);
@@ -95,6 +96,7 @@ const FetchPokemon = () => {
   }, [fetchData]);
 
   // Memo hook for calculating the dropdown options based on the totalCount.
+  // Ex: options : [{"value": 5,"label": 5}, {"value": 10,"label": 10}]
   const options = useMemo(() => {
     return [...Array(Math.ceil(totalCount / 5))].map((_, index) => ({
       value: (index + 1) * 5,
