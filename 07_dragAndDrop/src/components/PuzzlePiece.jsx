@@ -10,7 +10,7 @@ export const PuzzlePiece = ({
 }) => (
   <div
     className={`piece ${isDragging ? 'dragging' : ''}`}
-    draggable='true'
+    // draggable='true'
     onDragStart={() => onDragStart(id)}
     onDrop={() => onDrop(id)}
     onDragOver={onDragOver}

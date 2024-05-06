@@ -7,6 +7,8 @@ const initialPieces = Array.from({ length: 9 }, (_, i) => ({
   url: `https://source.unsplash.com/random/200x200?pic=${i + 1}`,
 }));
 
+// Ex: initialPieces: {"id": 1,"url": "https://source.unsplash.com/random/200x200?pic=1"}
+
 // main component
 const PuzzleGame = () => {
   const [pieces, setPieces] = useState(initialPieces);
@@ -46,7 +48,7 @@ const PuzzleGame = () => {
             key={piece.id}
             id={piece.id}
             url={piece.url}
-            isDragging={draggedPieceId === piece.id}
+            // isDragging={draggedPieceId === piece.id}
             onDragStart={handleDragStart}
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
