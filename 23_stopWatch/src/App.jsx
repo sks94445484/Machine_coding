@@ -1,92 +1,96 @@
 import { useEffect, useRef, useState } from 'react';
+import './App.css';
 
-import style from '../src/App.module.css';
-
-// Countdown Component
 const App = () => {
-  // Create a ref (not to re-render everytime this value changes)
+  // useRef to store the ID of the requestAnimationFrame to avoid unnecessary re-renders
   let animationFrameRef = useRef(0);
+
+  // useRef to store the last time the timer was updated to calculate elapsed time
   const lastTimer = useRef(Date.now());
 
-  // local state (changing this value rerenders the UI)
+  // State for the timer display, initialized to "00:00:00"
   const [timerString, updateTime] = useState(['00', '00', '00']);
+
+  // State to keep track of whether the timer is running
   const [isTimerRunning, setisTimerRunning] = useState(false);
 
+  // Start the timer
   const onStart = () => {
     setisTimerRunning(true);
-    // useRef store it value in ref.value key
+    // Begin the animation frame loop
     animationFrameRef.current = requestAnimationFrame(timerFn);
   };
 
+  // Stop the timer
   const onStop = () => {
     setisTimerRunning(false);
+    // Cancel the animation frame loop
     cancelAnimationFrame(animationFrameRef.current);
   };
 
+  // Reset the timer
   const onReset = () => {
     setisTimerRunning(false);
     updateTime(['00', '00', '00']);
+    // Cancel the animation frame and reset the last timer reference
     cancelAnimationFrame(animationFrameRef.current);
     lastTimer.current = Date.now();
   };
 
-  // Function to update the timer values
+  // The main function to update the timer
   const timerFn = () => {
-    // Calculate the elapsed time in milliseconds, seconds, and minutes
+    // Calculate elapsed time since the last reset
     const milliSecondElapsed = Date.now() - lastTimer.current;
     const secondsElapsed = Math.floor(milliSecondElapsed / 1000);
     const minutesElapsed = Math.floor(secondsElapsed / 60);
 
-    // Convert the elapsed time to strings
+    // Format milliseconds, seconds, and minutes
     const milliSeconds = (milliSecondElapsed % 1000)
       .toString()
-      .padStart(3, '0');
-    const seconds = (secondsElapsed % 60).toString().padStart(2, '0');
-    const minutes = minutesElapsed.toString().padStart(2, '0');
+      .padStart(3, '0'); //Ensures that the milliseconds part of the timer always displays three digits.
+    const seconds = (secondsElapsed % 60).toString().padStart(2, '0'); //Makes sure the seconds are always displayed as two digits.
+    const minutes = minutesElapsed.toString().padStart(2, '0'); //Ensures that the minutes are always displayed with at least two digits.
 
-    // updating time state
+    // Update the timer state with the new time
     updateTime([minutes, seconds, milliSeconds]);
 
-    // running the same function (this equal to recursion, but it is improved since browser has control over this fn)
+    // Request the next animation frame to continue the timer
     animationFrameRef.current = requestAnimationFrame(timerFn);
   };
 
-  // cleanup (componentWillUnmount)
+  // Cleanup function for when the component unmounts
   useEffect(() => {
-    return cancelAnimationFrame(animationFrameRef.current);
+    return () => cancelAnimationFrame(animationFrameRef.current);
   }, []);
 
+  // JSX for rendering the stopwatch UI
   return (
-    <div className={style['test']}>
-      {/* Watch UI */}
-      <div className={style['watch-container']}>
-        <div className={style['watch']}>
-          <div className={style['watch-heading']}>Stopwatch</div>
-          <div className={style['watch-timer']}>
-            {/* Display the timer string */}
+    <div>
+      <div className={'watch-container'}>
+        <div className={'watch'}>
+          <div className={'watch-heading'}>Stopwatch</div>
+          <div className={'watch-timer'}>
             {`${timerString[0]}:${timerString[1]}:${timerString[2]}`}
           </div>
-          <div className={style['watch-btn__container']}>
+          <div className={'watch-btn__container'}>
             <button
               disabled={isTimerRunning}
               onClick={onStart}
-              className={style['watch-btn']}
+              className={'watch-btn'}
             >
               Start
             </button>
-
             <button
               onClick={onStop}
               disabled={!isTimerRunning}
-              className={style['watch-btn']}
+              className={'watch-btn'}
             >
               Stop
             </button>
-
             <button
               onClick={onReset}
               disabled={!isTimerRunning}
-              className={style['watch-btn']}
+              className={'watch-btn'}
             >
               Reset
             </button>
