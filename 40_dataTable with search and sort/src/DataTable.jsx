@@ -8,28 +8,38 @@ function DataTable() {
   const [sortConfig, setSortConfig] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(5);
-  
+
+  // Helper function to check if the term matches any user attributes
+  // item: {"firstName": "", "lastName": "", "address": "", "city": "", "state": ""}
+
+  const matchesSearchTerm = (item, term) => {
+    const searchFields = ['firstName', 'lastName', 'address', 'city', 'state'];
+    const lowerCaseTerm = term.toLowerCase();
+
+    return searchFields.some((field) =>
+      item[field].toLowerCase().includes(lowerCaseTerm)
+    );
+  };
 
   const handleSearch = (term) => {
     setSearchTerm(term); // Update the search term state
-    setCurrentPage(1); // Reset to first page when search term changes
+    setCurrentPage(1); // Reset to the first page when search term changes
+
     if (!term) {
       setData(initialData);
-    } else {
-      const filteredData = data.filter(
-        (item) =>
-          item.firstName.toLowerCase().includes(term.toLowerCase()) ||
-          item.lastName.toLowerCase().includes(term.toLowerCase()) ||
-          item.address.toLowerCase().includes(term.toLowerCase()) ||
-          item.city.toLowerCase().includes(term.toLowerCase()) ||
-          item.state.toLowerCase().includes(term.toLowerCase())
-      );
-      setData(filteredData);
+      return;
     }
+
+    const filteredData = data.filter((item) => matchesSearchTerm(item, term));
+    setData(filteredData);
   };
 
   const handleSort = (key) => {
+    // Default sort direction is ascending
     let direction = 'ascending';
+
+    // Check if the current sort configuration exists and matches the key and direction
+    // If the current direction is 'ascending', switch it to 'descending'
     if (
       sortConfig &&
       sortConfig.key === key &&
@@ -37,16 +47,28 @@ function DataTable() {
     ) {
       direction = 'descending';
     }
+
+    // Sort the data:
+    // 1. Make a shallow copy of the data array to avoid mutating the original array.
+    // 2. Use the Array.prototype.sort method to sort the data.
     const sortedData = [...data].sort((a, b) => {
+      // Compare the data based on the key
       if (a[key] < b[key]) {
+        // If a is less than b, return -1 for ascending, 1 for descending
         return direction === 'ascending' ? -1 : 1;
       }
       if (a[key] > b[key]) {
+        // If a is greater than b, return 1 for ascending, -1 for descending
         return direction === 'ascending' ? 1 : -1;
       }
+      // If a and b are equal, return 0 to indicate no change in order
       return 0;
     });
+
+    // Update the state with the newly sorted data
     setData(sortedData);
+
+    // Update the sort configuration state to reflect the current sorting
     setSortConfig({ key, direction });
   };
 
