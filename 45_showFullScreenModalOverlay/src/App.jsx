@@ -13,7 +13,7 @@ function App() {
   };
 
   return (
-    <div>
+    <div className='modal-container'>
       <button onClick={openModal}>Open Modal</button>
       {isModalOpen && (
         <div className='modal'>
