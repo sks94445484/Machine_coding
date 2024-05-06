@@ -3,14 +3,7 @@ import { BsArrowLeftCircleFill, BsArrowRightCircleFill } from 'react-icons/bs';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import './Carousel.css';
-
-const CarouselItem = ({ src, alt, isActive }) => (
-  <img
-    src={src}
-    alt={alt}
-    className={classnames('slide', { 'slide-active': isActive })}
-  />
-);
+import CarouselItem from './CarouselItem';
 
 export const Carousel = ({ data }) => {
   const [slide, setSlide] = useState(0);
@@ -37,9 +30,7 @@ export const Carousel = ({ data }) => {
         {data.map((_, idx) => (
           <button
             key={idx}
-            className={classnames('indicator', {
-              'indicator-inactive': slide !== idx,
-            })}
+            className={`indicator ${slide!==idx ? 'indicator-inactive' : ''}`}
             onClick={() => setSlide(idx)}
           ></button>
         ))}
@@ -58,8 +49,4 @@ Carousel.propTypes = {
   ).isRequired,
 };
 
-CarouselItem.propTypes = {
-  src: PropTypes.string.isRequired,
-  alt: PropTypes.string.isRequired,
-  isActive: PropTypes.bool.isRequired,
-};
+
