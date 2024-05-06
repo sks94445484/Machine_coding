@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Posts from './components/Posts';
 import Pagination from './components/Pagination';
 import './App.css';
-import useFetch from './customHooks/useCachedApi';
+import useFetch from './customHooks/useFetch';
 
 const App = () => {
   const { data: posts, loading } = useFetch(
@@ -10,7 +10,7 @@ const App = () => {
   );
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [postsPerPage] = useState(10);
+  const postsPerPage = 10;
   let currentPosts = [];
 
   // Get current posts
