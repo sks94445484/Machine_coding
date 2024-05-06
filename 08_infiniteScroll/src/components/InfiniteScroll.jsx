@@ -11,11 +11,11 @@ function InfiniteScroll() {
   const [isFetching, setIsFetching] = useState(false);
   const [nextImageId, setNextImageId] = useState(6);
 
-  const fetchImages = async () => {
+  const fetchImages = () => {
     setIsFetching(true);
 
     // Fetch a batch of new images
-    setTimeout(async () => {
+    setTimeout(() => {
       const newImages = Array.from({ length: 5 }, (_, i) => ({
         // 6+0 to 6+4 (6 to 10)
         id: nextImageId + i,
