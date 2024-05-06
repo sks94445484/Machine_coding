@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import GifList from './GifList'; // Import the GifList component
-const apiKey = import.meta.env.VITE_GIPHY_API_KEY;
+const apiKey = import.meta.env.VITE_GIPHY_API_KEY; // VITE_GIPHY_API_KEY=zx0aDYg84kiTzVCF51ze2D8Xk68f4gZ5
 
 const Search = () => {
   const [query, setQuery] = useState('');
@@ -26,8 +26,7 @@ const Search = () => {
         onChange={(e) => setQuery(e.target.value)}
       />
       <button onClick={fetchGifs}>Search</button>
-      <GifList gifs={gifs} />{' '}
-      {/* Render GifList component here with gifs as props */}
+      <GifList gifs={gifs} />
     </div>
   );
 };
