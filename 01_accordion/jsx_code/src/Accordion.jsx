@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import './Accordion.css';
 
-const AccordionItem = ({ id, title, info, toggleAccordion, isActive }) => {
+const Accordion = ({ id, title, info, toggleAccordion, isActive }) => {
   // every time you click on + or - button, we are sending that particular clicked accordion component id to the function (which is in the parent component ex; App.jsx)
   const handleClick = () => {
     //id is part of the data.js
@@ -27,12 +26,4 @@ const AccordionItem = ({ id, title, info, toggleAccordion, isActive }) => {
   );
 };
 
-AccordionItem.propTypes = {
-  id: PropTypes.number.isRequired,
-  title: PropTypes.string.isRequired,
-  info: PropTypes.string.isRequired,
-  toggleAccordion: PropTypes.func.isRequired,
-  isActive: PropTypes.bool.isRequired,
-};
-
-export default AccordionItem;
+export default Accordion;

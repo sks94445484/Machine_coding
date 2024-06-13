@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import AccordionItem from './Accordion';
+import Accordion from './Accordion';
 import data from './data';
 import './App.css';
 
@@ -57,7 +57,7 @@ const App = () => {
       </div>
       <div className='content-info'>
         {data.map((item) => (
-          <AccordionItem
+          <Accordion
             key={item.id}
             //below line of `.has` helps us to toggle the info
             isActive={activeAccordions.has(item.id)}
