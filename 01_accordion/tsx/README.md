@@ -3,7 +3,7 @@
 1. Renamed all the .js and .jsx files to .ts and .tsx
 2. Installed the following dependencies
 ```js
-npm install --save typescript @types/react @types/react-dom
+npm install --save typescript
 ```
 3. For Accordion.tsx file
 
