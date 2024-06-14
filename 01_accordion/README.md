@@ -1,1 +1,1 @@
-<img src="../01_accordion/imagesUsed/application.gif">
+<img src="./application.gif">
