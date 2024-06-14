@@ -2,8 +2,7 @@
 1. Make sure to install all the below dependencies 
 
 ```js
-npm install --save-dev @babel/core @babel/preset-env @babel/preset-react @testing-library/jest-dom @testing-library/react
-@types/jest babel-jest identity-obj-proxy jest jest-environment-jsdom
+npm install --save-dev @babel/core @babel/preset-env @babel/preset-react @testing-library/jest-dom @testing-library/react @types/jest babel-jest identity-obj-proxy jest jest-environment-jsdom
 ```
 -----
 
