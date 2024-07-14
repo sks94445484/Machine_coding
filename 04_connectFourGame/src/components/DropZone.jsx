@@ -78,7 +78,7 @@ const DropZone = () => {
   useEffect(() => {
     if (dropped.length === rows * cols) setWinner(-1);
 
-    findWinner() ;
+    findWinner();
   }, [dropped.length, findWinner]);
 
   return (
