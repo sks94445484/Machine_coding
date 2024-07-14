@@ -4,10 +4,10 @@ import { PuzzlePiece } from './PuzzlePiece';
 
 const initialPieces = Array.from({ length: 9 }, (_, i) => ({
   id: i + 1,
-  url: `https://source.unsplash.com/random/200x200?pic=${i + 1}`,
+  url: `https://picsum.photos/200/200?random=${i + 1}`,
 }));
 
-// Ex: initialPieces: {"id": 1,"url": "https://source.unsplash.com/random/200x200?pic=1"}
+// Ex: initialPieces: {"id": 1,"url": https://picsum.photos/200/200?random=1"}
 
 // main component
 const PuzzleGame = () => {

@@ -5,7 +5,7 @@ function InfiniteScroll() {
   const [images, setImages] = useState(
     Array.from({ length: 5 }, (_, i) => ({
       id: i + 1,
-      url: `https://source.unsplash.com/random/200x200?pic=${i + 1}`,
+      url: `https://picsum.photos/200/200?random=${i + 1}`,
     }))
   );
   const [isFetching, setIsFetching] = useState(false);
@@ -19,10 +19,9 @@ function InfiniteScroll() {
       const newImages = Array.from({ length: 5 }, (_, i) => ({
         // 6+0 to 6+4 (6 to 10)
         id: nextImageId + i,
-        url: `https://source.unsplash.com/random/200x200?pic=${
-          nextImageId + i
-        }`,
+        url: `https://picsum.photos/200/200?random=${nextImageId + i}`,
       }));
+
       setImages((currentImages) => [...currentImages, ...newImages]);
       // 6+5 (which is 11, so in the next series it will be 11+0 to 11+4)
       setNextImageId(nextImageId + 5);
