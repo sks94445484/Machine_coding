@@ -89,3 +89,9 @@ npm test
 
 <img src="../../00_how_to_run_test_cases/imagesUsed/overview_of_tests.png">
 ----
+
+### For coverage
+     
+```js
+npm test -- --coverage
+```
