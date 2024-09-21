@@ -18,3 +18,7 @@ npm install --save typescript
 5. For main.tsx file
      - Added a type assertion **(document.getElementById('root') as HTMLElement)** to ensure TypeScript knows the element will not be null.
      
+6. For coverage
+     ```js
+     npm test -- --coverage
+     ```
