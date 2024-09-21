@@ -1,6 +1,9 @@
+```js
+npm i typescript
+```
 
 ### File 1: `constants.ts`
-- **No Changes Needed**: This file only contains constant exports, so no TypeScript-specific changes were required.
+- **No Changes Needed**
 
 ### File 2: `ActiveMarble.tsx`
 - **Type Annotations**:
