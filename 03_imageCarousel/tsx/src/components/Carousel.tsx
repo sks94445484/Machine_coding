@@ -1,8 +1,8 @@
+import React from 'react';
 import { useState } from 'react';
 import { BsArrowLeftCircleFill, BsArrowRightCircleFill } from 'react-icons/bs';
 import './Carousel.css';
 import CarouselItem from './CarouselItem';
-import React from 'react';
 
 interface CarouselProps {
   data: {

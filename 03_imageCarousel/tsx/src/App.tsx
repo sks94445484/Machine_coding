@@ -1,7 +1,7 @@
+import React from 'react';
 import './App.css';
 import { Carousel } from './components/Carousel';
 import { slides } from '../data/carouselData.json';
-import React from 'react';
 
 function App() {
   return (
