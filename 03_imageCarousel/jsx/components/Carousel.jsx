@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { BsArrowLeftCircleFill, BsArrowRightCircleFill } from 'react-icons/bs';
 import PropTypes from 'prop-types';
-import classnames from 'classnames';
 import './Carousel.css';
 import CarouselItem from './CarouselItem';
 
