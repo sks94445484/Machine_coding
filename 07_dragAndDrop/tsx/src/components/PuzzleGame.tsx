@@ -1,40 +1,34 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import './PuzzleGame.css';
 import { PuzzlePiece } from './PuzzlePiece';
 
-const initialPieces = Array.from({ length: 9 }, (_, i) => ({
+type Piece = {
+  id: number;
+  url: string;
+};
+
+const initialPieces: Piece[] = Array.from({ length: 9 }, (_, i) => ({
   id: i + 1,
   url: `https://picsum.photos/200/200?random=${i + 1}`,
 }));
 
-// Ex: initialPieces: {"id": 1,"url": https://picsum.photos/200/200?random=1"}
+const PuzzleGame: React.FC = () => {
+  const [pieces, setPieces] = useState<Piece[]>(initialPieces);
+  const [draggedPieceId, setDraggedPieceId] = useState<number | null>(null);
 
-// main component
-const PuzzleGame = () => {
-  const [pieces, setPieces] = useState(initialPieces);
-  const [draggedPieceId, setDraggedPieceId] = useState(null);
-
-  const handleDragStart = (id) => {
+  const handleDragStart = (id: number) => {
     setDraggedPieceId(id);
   };
 
-  const handleDrop = (id) => {
+  const handleDrop = (id: number) => {
     setPieces((prevPieces) => {
-      //taking a copy of the existing images array
       const newPieces = [...prevPieces];
-
-      //draggedIndex is captured from onDragStart passed id, that passed id is the param of the handleDragStart function
       const draggedIndex = newPieces.findIndex((p) => p.id === draggedPieceId);
-
-      //droppedIndex is captured from onDrop passed id, that passed id is nothing but the param of this handleDrop function
       const droppedIndex = newPieces.findIndex((p) => p.id === id);
-
-      // swapping logic
       [newPieces[draggedIndex], newPieces[droppedIndex]] = [
         newPieces[droppedIndex],
         newPieces[draggedIndex],
       ];
-      //don't forget to return the swapped ones
       return newPieces;
     });
     setDraggedPieceId(null);
@@ -48,7 +42,6 @@ const PuzzleGame = () => {
             key={piece.id}
             id={piece.id}
             url={piece.url}
-            // isDragging={draggedPieceId === piece.id}
             onDragStart={handleDragStart}
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}

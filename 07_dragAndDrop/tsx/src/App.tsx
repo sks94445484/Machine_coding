@@ -1,5 +1,7 @@
+import React from 'react';
 import PuzzleGame from './components/PuzzleGame';
-const App = () => {
+
+const App: React.FC = () => {
   return (
     <div>
       <PuzzleGame />
