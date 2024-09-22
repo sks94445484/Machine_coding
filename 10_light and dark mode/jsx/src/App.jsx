@@ -14,8 +14,6 @@ function App() {
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       <div className='App' id={theme}>
-        {/* I'm going with the simple logic, you can uncomment if you want */}
-        {/* <Form /> */}
         <div className='switch'>
           <label> {theme === 'light' ? 'Light Mode' : 'Dark Mode'}</label>
           <button
