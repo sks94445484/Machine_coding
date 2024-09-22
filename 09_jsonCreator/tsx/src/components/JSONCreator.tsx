@@ -27,7 +27,7 @@ const JSONCreator: React.FC<JSONCreatorProps> = React.memo(
       if (key !== '') {
         onDataChange(id, key, value, children);
       }
-    }, [key, value, children, onDataChange, id, data]);
+    }, [key, value, children, onDataChange, id]);
 
     const handleAdd = useCallback(() => {
       setChildren([...children, { id: Date.now(), data: {} }]);
@@ -47,18 +47,26 @@ const JSONCreator: React.FC<JSONCreatorProps> = React.memo(
         childValue: string,
         childChildren: any[]
       ) => {
-        setChildren(
-          children.map((child) =>
+        setChildren((prevChildren) => {
+          const updatedChildren = prevChildren.map((child) =>
             child.id === childId
               ? {
                   ...child,
                   data: { [childKey]: childValue, children: childChildren },
                 }
               : child
-          )
-        );
+          );
+
+          // Check if the children array has actually changed
+          if (
+            JSON.stringify(updatedChildren) !== JSON.stringify(prevChildren)
+          ) {
+            return updatedChildren;
+          }
+          return prevChildren; // No change, return the original array
+        });
       },
-      [children]
+      []
     );
 
     return (
