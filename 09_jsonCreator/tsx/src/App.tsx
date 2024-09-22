@@ -1,13 +1,16 @@
-import { useState, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import JSONCreator from './components/JSONCreator';
 
-const App = () => {
-  const [jsonStructure, setJsonStructure] = useState({});
-  const [jsonOutput, setJsonOutput] = useState('');
+const App: React.FC = () => {
+  const [jsonStructure, setJsonStructure] = useState<any>({});
+  const [jsonOutput, setJsonOutput] = useState<string>('');
 
-  const handleDataChange = useCallback((id, key, value, children) => {
-    setJsonStructure({ [key]: value, children });
-  }, []);
+  const handleDataChange = useCallback(
+    (id: number, key: string, value: string, children: any[]) => {
+      setJsonStructure({ [key]: value, children });
+    },
+    []
+  );
 
   const handleGetJSON = () => {
     setJsonOutput(JSON.stringify(jsonStructure, null, 2));
@@ -24,7 +27,7 @@ const App = () => {
         Get JSON
       </button>
       <div>
-        <textarea readOnly value={jsonOutput} rows='10' cols='50' />
+        <textarea readOnly value={jsonOutput} rows={10} cols={50} />
       </div>
     </div>
   );
