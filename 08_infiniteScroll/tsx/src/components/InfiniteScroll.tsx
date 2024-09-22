@@ -1,42 +1,42 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import '../App.css';
 
+type Image = {
+  id: number;
+  url: string;
+};
+
 function InfiniteScroll() {
-  const [images, setImages] = useState(
+  const [images, setImages] = useState<Image[]>(
     Array.from({ length: 5 }, (_, i) => ({
       id: i + 1,
       url: `https://picsum.photos/200/200?random=${i + 1}`,
     }))
   );
-  const [isFetching, setIsFetching] = useState(false);
-  const [nextImageId, setNextImageId] = useState(6);
+  const [isFetching, setIsFetching] = useState<boolean>(false);
+  const [nextImageId, setNextImageId] = useState<number>(6);
 
   const fetchImages = () => {
     setIsFetching(true);
 
-    // Fetch a batch of new images
     setTimeout(() => {
       const newImages = Array.from({ length: 5 }, (_, i) => ({
-        // 6+0 to 6+4 (6 to 10)
         id: nextImageId + i,
         url: `https://picsum.photos/200/200?random=${nextImageId + i}`,
       }));
 
       setImages((currentImages) => [...currentImages, ...newImages]);
-      // 6+5 (which is 11, so in the next series it will be 11+0 to 11+4)
       setNextImageId(nextImageId + 5);
       setIsFetching(false);
     }, 1000);
   };
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleScroll = () => {
     if (
       window.innerHeight + document.documentElement.scrollTop >=
         document.documentElement.offsetHeight - 100 &&
       !isFetching
     ) {
-      //if the scroll has reached near to the rock bottom then we should call our core logic function to fetch newImages
       fetchImages();
     }
   };

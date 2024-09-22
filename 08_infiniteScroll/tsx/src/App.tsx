@@ -1,6 +1,7 @@
+import React from 'react';
 import InfiniteScroll from './components/InfiniteScroll';
 
-const App = () => {
+const App: React.FC = () => {
   return <InfiniteScroll />;
 };
 
