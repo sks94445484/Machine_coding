@@ -45,7 +45,7 @@ npm i typescript
 ### File 8: `App.tsx`
 - **No TypeScript Changes Needed**:
 
-### File 9: `index.tsx`
+### File 9: `main.tsx`
 - **Type Assertion**:
   - Added `as HTMLElement` to the `document.getElementById('root')` to ensure TypeScript recognizes the correct type of the `root` element.
 

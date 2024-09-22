@@ -8,6 +8,6 @@
 2. **File: `App.jsx` (converted to `App.tsx`)**
    - **Path Adjustments**: No major changes needed, but the `React` import was explicitly added.
 
-3. **File: `index.jsx` (converted to `index.tsx`)**
+3. **File: `main.jsx` (converted to `main.tsx`)**
    - **Type Annotations**: Added `as HTMLElement` to the `document.getElementById('root')` query to ensure the correct type is passed to `ReactDOM.createRoot`.
    - **React Import**: Explicitly added the `import React from 'react';` line

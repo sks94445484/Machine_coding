@@ -15,6 +15,6 @@
    - **Type Annotations**: Defined the `App` component as a `React.FC` for better type inference.
    - **React Import**: Explicitly added the `import React from 'react';` line to ensure compatibility and avoid potential issues with older TypeScript setups.
 
-4. **File: `index.jsx` (converted to `index.tsx`)**
+4. **File: `main.jsx` (converted to `main.tsx`)**
    - **Type Annotations**: Added `as HTMLElement` to the `document.getElementById('root')` query to ensure the correct type is passed to `ReactDOM.createRoot`.
    - **React Import**: Explicitly added the `import React from 'react';` line for consistency and to avoid potential issues with older TypeScript setups.
