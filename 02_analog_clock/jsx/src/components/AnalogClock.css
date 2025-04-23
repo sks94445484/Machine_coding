@@ -21,7 +21,11 @@
   top: 50%;
   right: 50%;
   transform-origin: 100%;  /*for rotation to stay in center position*/
-  transform: translateY(-3px); /*to make hand to stay in center*/
+  transform: translateY(3px); /*to make hand to stay in center */
+
+  /* left: 50%;
+  transform : translateY(-3px);
+  transform-origin: 100%; */
   /* transition: all 0.05s;
   transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1); */
 }
