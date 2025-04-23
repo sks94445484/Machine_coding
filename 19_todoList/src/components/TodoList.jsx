@@ -1,20 +1,6 @@
 import { useState } from 'react';
 import './TodoList.css'; // Assuming you save your CSS in TodoList.css
-
-const initialItems = [
-  'JavaScript',
-  'HTML',
-  'CSS',
-  'React',
-  'Angular',
-  'Zustand',
-  'NextJS',
-  'TypeScript',
-].map((item) => ({
-  id: `${item}-${Date.now()}`,
-  text: item,
-  isEditing: false,
-}));
+import { initialItems } from '../data';
 
 function TodoList() {
   const [todoItems, setTodoItems] = useState(initialItems);
