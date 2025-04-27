@@ -50,10 +50,11 @@ function AnalogClock() {
               }}
             >
               <span
-                // style={{
-                //   transform:`rotate(-${(val*30)}deg)`, // check later for number rotation
-                //   transformOrigin:"center",
-                // }}
+                style={{
+                  display:"inline-block", // must to apply all styles
+                  transform:`rotate(-${(val*30)}deg)`, // for making number as same angle as clock
+                  // transformOrigin:"center",
+                }}
               >
                 {val}
               </span>
