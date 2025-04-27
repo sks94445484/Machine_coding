@@ -6,17 +6,24 @@ const numbers = Array.from({length:12},(_,i)=>i+1);
 
 function AnalogClock() {
   const { secondsDegrees, minsDegrees, hourDegrees } = useClockHandDegrees();
+  // console.log(secondsDegrees, minsDegrees, hourDegrees)
   return (
     <div className='clock'>
       <div className='clock-face'>
-        <ClockHand type='hour-hand' degrees={hourDegrees} />
-        <ClockHand type='min-hand' degrees={minsDegrees} />
-        <ClockHand type='second-hand' degrees={secondsDegrees} />
+        {/* <ClockHand type='hour-hand' 
+        degrees={hourDegrees} 
+        />
+        <ClockHand type='min-hand' 
+        degrees={minsDegrees} 
+        />
+        <ClockHand type='second-hand' 
+        degrees={secondsDegrees} 
+        /> */}
 
         <div
           style={{
-            height: "20px",
-            width: "20px",
+            height: "2px",
+            width: "2px",
             backgroundColor: "black",
             borderRadius : "50%",
             position: "absolute",
@@ -43,10 +50,10 @@ function AnalogClock() {
               }}
             >
               <span
-                style={{
-                  transform:`rotate(-${(val*30)}deg)`, // check later for number rotation
-                  transformOrigin:"center",
-                }}
+                // style={{
+                //   transform:`rotate(-${(val*30)}deg)`, // check later for number rotation
+                //   transformOrigin:"center",
+                // }}
               >
                 {val}
               </span>
@@ -56,6 +63,29 @@ function AnalogClock() {
             
           })
         }
+        {
+          Object.entries({hourDegrees,minsDegrees,secondsDegrees}).map(([key,val],i)=>{
+            return <div
+            key = {key}
+            style={{
+              position:"absolute",
+              height:`${(key==="hourDegrees")?("30%"):
+                (key==="minsDegrees")?("40%"):("45%")
+              }`,
+              width:"0.3rem",
+              backgroundColor: `${(key==="hourDegrees")?("red"):
+                (key==="minsDegrees")?("blue"):("black")
+              }`,
+              borderRadius:"10%",
+              left:"50%",
+              bottom:"50%",
+              transform: `translateX(-50%) rotate(${val}deg)`,
+              transformOrigin: "bottom"
+            }}
+          ></div>
+          })
+        }
+          
       </div>
     </div>
   );

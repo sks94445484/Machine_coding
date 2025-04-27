@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 
 function ClockHand({ type, degrees }) {
+  
   return (
     <div
       className={`hand ${type}`}
