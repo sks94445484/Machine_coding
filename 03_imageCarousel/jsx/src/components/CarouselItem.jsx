@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 
-const CarouselItem = ({ src, alt, isActive }) => (
+const CarouselItem = ({ src, alt, 
+  isActive 
+}) => (
   <img
     src={src}
     alt={alt}

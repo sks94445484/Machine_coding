@@ -12,15 +12,16 @@ export const Carousel = ({ data }) => {
 
   return (
     <div className='carousel'>
-      <BsArrowLeftCircleFill onClick={prevSlide} className='arrow arrow-left' />
+     
       {data.map((item, idx) => (
-        <CarouselItem
+        <CarouselItem  //slide === idx && 
           key={item.id} // Assuming each item has a unique 'id'
           src={item.src}
           alt={item.alt}
           isActive={slide === idx}
         />
       ))}
+      <BsArrowLeftCircleFill onClick={prevSlide} className='arrow arrow-left' />
       <BsArrowRightCircleFill
         onClick={nextSlide}
         className='arrow arrow-right'

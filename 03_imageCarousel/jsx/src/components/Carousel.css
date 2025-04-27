@@ -19,13 +19,15 @@
 }
 
 .slide-active {
-  position: relative; /* Active slide in normal document flow */
+  /* position: relative; /*Active slide in normal document flow */
   opacity: 1;
 }
 
 .arrow {
   position: absolute;
-  filter: drop-shadow(0px 0px 5px #555);
+  display:"block";
+ 
+  /* filter: drop-shadow(0px 0px 5px #555); */
   width: 2rem;
   height: 2rem;
   color: white;
