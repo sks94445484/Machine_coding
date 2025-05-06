@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+ import { useState, useCallback } from 'react';
 import JSONCreator from './components/JSONCreator';
 
 const App = () => {
@@ -11,7 +11,15 @@ const App = () => {
 
   const handleGetJSON = () => {
     setJsonOutput(JSON.stringify(jsonStructure, null, 2));
-  };
+  }
+    // 2 -> indentation for readability
+    
+    // null -> for replacing existing some of the values of passing object 
+   // Using a replacer to remove 'password'
+    // console.log(JSON.stringify(user, (key, value) => {
+    //   if (key === "password") return undefined;
+    //   return value;
+    // }, 2));
 
   return (
     <div className='container'>

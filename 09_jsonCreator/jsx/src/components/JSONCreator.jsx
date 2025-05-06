@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import '../App.css';
 
-// eslint-disable-next-line react/display-name
+// eslint-disable-next-line react/display-name, react/prop-types
 const JSONCreator = React.memo(({ id, data, onDataChange }) => {
   const [key, setKey] = useState('');
   const [value, setValue] = useState('');
