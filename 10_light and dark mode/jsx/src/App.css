@@ -177,7 +177,7 @@ a {
 }
 
 .switch-button-on .slider {
-  transform: translateX(26px); /* Adjust this value based on your switch size */
+  transform: translateX(85%); /* Adjust this value based on your switch size */
 }
 
 .switch-button {
