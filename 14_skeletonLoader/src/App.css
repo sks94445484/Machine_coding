@@ -17,30 +17,35 @@ p {
 
 .skeleton-loader {
   background: #ddd;
-  min-height: 15px;
+  /* min-height: 15px; */
   position: relative;
+
   overflow: hidden;
+
   margin: 0px 0px 8px 0px;
   border-radius: 2px;
 }
 
-.skeleton-loader:last-child {
+.skeleton-loader:last-child { /*selecting the last child of this class*/
   width: 70%;
   margin-bottom: 0px;
 }
 
 .skeleton-loader::before {
-  content: '';
+  content: 's';
   position: absolute;
-  display: block;
+  display: block; /* to take all the space before it */
   width: 100%;
   height: 100%;
   background: linear-gradient(to right, transparent, #fff, transparent);
   transform: translateX(-100%);
-  animation: skeleton-loader 1s infinite;
+  /* animation: skeleton-loader-key 1s infinite; */
+  animation-name: skeleton-loader-key ;
+  animation-duration: 1s;
+  animation-iteration-count : infinite;
 }
 
-@keyframes skeleton-loader {
+@keyframes skeleton-loader-key {
   100% {
     transform: translateX(100%);
   }

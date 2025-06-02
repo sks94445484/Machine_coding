@@ -192,6 +192,10 @@ a {
   transition: background-color 0.2s;
 }
 
+
+.switch-button-on{
+  background-color: burlywood;
+}
 .switch-button .slider {
   position: absolute;
   top: 2px;
