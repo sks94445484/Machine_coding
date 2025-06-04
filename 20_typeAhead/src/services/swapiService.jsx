@@ -1,5 +1,5 @@
 // swapiService.jsx
-
+import axios from 'axios';
 const SWAPI_BASE_URL = 'https://swapi.dev/api';
 
 /**
@@ -10,12 +10,12 @@ const SWAPI_BASE_URL = 'https://swapi.dev/api';
  */
 export const fetchCharacters = async (query, signal) => {
   try {
-    const response = await fetch(`${SWAPI_BASE_URL}/people/?search=${query}`, {
-      signal,
-    });
-    // const response = await axios.get(`${SWAPI_BASE_URL}/people/?search=${query}`, {
+    // const response = await fetch(`${SWAPI_BASE_URL}/people/?search=${query}`, {
     //   signal,
     // });
+    const response = await axios.get(`${SWAPI_BASE_URL}/people/?search=${query}`, {
+      signal,
+    });
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
