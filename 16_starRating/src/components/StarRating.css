@@ -28,11 +28,11 @@
   font-weight: bold;
   font-size: 44px;
   position: absolute; /* Position the message absolutely */
-  bottom: -60px; /* Adjust as needed */
+  bottom: -100px; 
   left: 50%;
-  transform: translateX(-50%); /* Center the message */
-  white-space: nowrap; /* Prevents text from wrapping */
-  transition: opacity 0.3s; /* Smooth transition for the text appearance */
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: opacity 0.3s;
 }
 
 .star-rating:hover .rating-message {

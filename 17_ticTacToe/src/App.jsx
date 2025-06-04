@@ -9,7 +9,11 @@ const App = () => {
   const handleClick = (i) => {
     if(winner) return
     const newSquares = [...squares];
-    newSquares[i] = isXNext ? 'X' : 'O';
+    if(newSquares[i] === null) {
+      newSquares[i] = isXNext ? 'X' : 'O';
+    }else{
+      return
+    }
     setSquares(newSquares);
     setIsXNext(!isXNext);
   };

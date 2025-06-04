@@ -1,0 +1,14 @@
+.box{
+    height : 20px;
+    width : 20px;
+    border : 1px solid black;
+}
+
+.container {
+    width: 60px;
+    margin : 50px auto;
+}
+
+.row{
+    display: flex; 
+}
