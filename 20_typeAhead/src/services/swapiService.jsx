@@ -13,6 +13,9 @@ export const fetchCharacters = async (query, signal) => {
     const response = await fetch(`${SWAPI_BASE_URL}/people/?search=${query}`, {
       signal,
     });
+    // const response = await axios.get(`${SWAPI_BASE_URL}/people/?search=${query}`, {
+    //   signal,
+    // });
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
