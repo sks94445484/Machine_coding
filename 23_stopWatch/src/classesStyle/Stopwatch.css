@@ -1,0 +1,25 @@
+.stopwatch-container {
+  text-align: center;
+  margin-top: 50px;
+  font-family: monospace;
+}
+
+.stopwatch-time {
+  font-size: 48px;
+}
+
+.stopwatch-buttons {
+  margin-top: 20px;
+}
+
+.stopwatch-button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.stopwatch-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

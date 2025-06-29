@@ -1,5 +1,6 @@
 export const InputField = ({ label, type, value, onChange, options }) => {
-  return (
+const Tag = "input"
+  return  (
     <div>
       <label>
         {label}:
@@ -14,6 +15,8 @@ export const InputField = ({ label, type, value, onChange, options }) => {
         ) : (
           <input type={type} value={value} onChange={onChange} />
         )}
+        <Tag type="date"></Tag> 
+        {/* dynamic components */}
       </label>
     </div>
   );
