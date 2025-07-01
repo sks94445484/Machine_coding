@@ -1,4 +1,4 @@
-body {
+/* body {
   padding: 0;
   margin: 0;
   width: 100vw;
@@ -6,10 +6,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-}
+} */
 .parent {
   height: 100vh;
   width: 100vw;
+
   display: grid;
   grid-template-columns: 100px 1fr 100px;
   grid-template-rows: 40px 1fr 40px;
@@ -24,6 +25,7 @@ main,
 }
 
 header {
+  /* 1 to 4 */
   grid-column: 1 / 4;
   background-color: red;
 }
