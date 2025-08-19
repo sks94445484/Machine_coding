@@ -9,7 +9,7 @@ const comments = {
 };
 const App = () => {
   const [commentsData, setCommentsData] = useState(comments);
-
+console.log(commentsData,"commentsData1")
   const { insertNode, editNode, deleteNode } = useNode();
 
   const handleInsertNode = (folderId, item) => {
@@ -27,7 +27,7 @@ const App = () => {
     const temp = { ...finalStructure };
     setCommentsData(temp);
   };
-
+console.log(commentsData,"commentsData")
   return (
     <div className='App'>
       <Comment

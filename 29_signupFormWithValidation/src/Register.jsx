@@ -102,7 +102,10 @@ const Register = () => {
               onChange={(e) => setUserName(e.target.value)}
               value={userName}
               required
-              aria-invalid={validName ? 'false' : 'true'}
+              aria-invalid={
+                // true
+                validName ? 'false' : 'true'
+              }
               aria-describedby='uidnote'
               onFocus={() => setUserFocus(true)}
               onBlur={() => setUserFocus(false)}
